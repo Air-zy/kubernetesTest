@@ -1,0 +1,15 @@
+# A Service gives the API Pods a stable network name. Pods can be deleted and
+# recreated, but the Service name "api" remains stable.
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  # Send traffic to Pods with label app=api.
+  selector:
+    app: api
+  ports:
+    # Other Pods call api:5000. Kubernetes forwards that traffic to container
+    # port 5000 on one of the matching API Pods.
+    - port: 5000
+      targetPort: 5000

@@ -1,0 +1,18 @@
+# Service for the frontend. In this lab it stays internal and is exposed to the
+# laptop with kubectl port-forward.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+spec:
+  # ClusterIP means the Service is reachable inside the cluster only. For local
+  # demos, kubectl port-forward temporarily exposes it to localhost.
+  type: ClusterIP
+
+  # Send traffic to Pods with label app=web.
+  selector:
+    app: web
+  ports:
+    # The Service listens on port 80 and forwards to Nginx's container port 80.
+    - port: 80
+      targetPort: 80

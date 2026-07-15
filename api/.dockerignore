@@ -1,0 +1,8 @@
+# Do not copy Python bytecode/cache folders into the Docker build context.
+__pycache__/
+*.pyc
+
+# Virtual environments belong on the developer machine, not inside the build
+# context. The image installs dependencies from requirements.txt instead.
+.venv/
+venv/

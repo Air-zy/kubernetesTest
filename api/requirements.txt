@@ -1,0 +1,5 @@
+# Flask is the lightweight Python web framework serving the API routes.
+flask==3.0.3
+
+# flask-cors allows browser clients from different origins during local demos.
+flask-cors==4.0.1

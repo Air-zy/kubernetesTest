@@ -1,0 +1,65 @@
+# A Deployment tells Kubernetes what application workload should exist and how
+# many matching Pods should be kept running.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deployment
+spec:
+  # Start with two backend Pods so students can see multiple replicas.
+  replicas: 2
+
+  # The Deployment manages Pods whose labels match app=api.
+  selector:
+    matchLabels:
+      app: api
+
+  # template describes the Pods the Deployment will create.
+  template:
+    metadata:
+      labels:
+        # Services and selectors use this label to find API Pods.
+        app: api
+    spec:
+      containers:
+        - name: api
+          # This image is built locally with:
+          # docker build -t micro-lab-api:1.0 .\api
+          image: micro-lab-api:1.0
+
+          # Use a local image if it already exists. This is important for Docker
+          # Desktop Kubernetes because the image is not pushed to a registry.
+          imagePullPolicy: IfNotPresent
+          ports:
+            # The Flask app listens on port 5000 inside the container.
+            - containerPort: 5000
+          env:
+            - name: APP_ENV
+              valueFrom:
+                # Pull APP_ENV from the ConfigMap instead of hard-coding it in
+                # the Python app or Docker image.
+                configMapKeyRef:
+                  name: app-config
+                  key: APP_ENV
+          resources:
+            # Requests reserve enough CPU/memory for scheduling decisions.
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            # Limits cap how much this container can consume.
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            # Readiness controls whether this Pod should receive traffic.
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            # Liveness controls whether Kubernetes should restart the container.
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -1,0 +1,39 @@
+# Deployment for the frontend web server. It runs Nginx, which serves static
+# files and proxies /api/ requests to the backend Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+spec:
+  # One frontend Pod is enough for the local demo.
+  replicas: 1
+
+  # The Deployment manages Pods whose labels match app=web.
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        # The web-service Service uses this label to find the frontend Pod.
+        app: web
+    spec:
+      containers:
+        - name: web
+          # This image is built locally with:
+          # docker build -t micro-lab-web:1.0 .\web
+          image: micro-lab-web:1.0
+
+          # Prefer the locally built image when available.
+          imagePullPolicy: IfNotPresent
+          ports:
+            # Nginx listens on port 80 inside the container.
+            - containerPort: 80
+          resources:
+            # The frontend is small, so it requests fewer resources than the API.
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

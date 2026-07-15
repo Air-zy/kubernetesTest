@@ -1,0 +1,11 @@
+# ConfigMaps store non-secret configuration values for Pods. This lets the same
+# container image behave differently in different environments without changing
+# application code.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  # The Deployment references this name when it injects APP_ENV.
+  name: app-config
+data:
+  # The Flask /health endpoint reads APP_ENV and returns this value.
+  APP_ENV: kubernetes

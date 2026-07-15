@@ -1,0 +1,27 @@
+# HorizontalPodAutoscaler adjusts the number of API Pods based on metrics.
+# This object demonstrates autoscaling, even if local Docker Desktop Kubernetes
+# may show CPU as <unknown> until metrics-server is available.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  # Scale the API Deployment, not individual Pods. The Deployment will create or
+  # remove Pods to match the HPA's desired replica count.
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api-deployment
+
+  # Keep at least 2 API Pods and allow up to 6 when load increases.
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          # If average CPU utilization goes above 60%, Kubernetes can add more
+          # API Pods, assuming the cluster has metrics available.
+          averageUtilization: 60

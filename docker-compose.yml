@@ -1,0 +1,25 @@
+# Docker Compose runs multiple containers together for local development.
+# Each top-level service becomes a container on the same private Compose network.
+services:
+  api:
+    # Build the backend image from api/Dockerfile.
+    build: ./api
+    ports:
+      # host:container. localhost:5000 on the laptop forwards to port 5000
+      # inside the API container.
+      - "5000:5000"
+    environment:
+      # This value appears in /health so students can see the same code running
+      # in the Compose environment.
+      - APP_ENV=compose
+
+  web:
+    # Build the frontend/Nginx image from web/Dockerfile.
+    build: ./web
+    ports:
+      # localhost:8080 on the laptop forwards to Nginx port 80 in the container.
+      - "8080:80"
+    depends_on:
+      # Start the api service before web. This controls startup order, while
+      # Nginx still reaches the backend through the service name "api".
+      - api

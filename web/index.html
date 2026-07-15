@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Use UTF-8 so text renders consistently across browsers and operating systems. -->
+  <meta charset="utf-8">
+
+  <!-- Make the page responsive on phones, tablets, and laptop projectors. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microservices Lab</title>
+
+  <!-- The frontend is plain HTML/CSS/JS so the demo focuses on containers. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="shell">
+    <!-- Intro panel: explains the visible purpose of the demo app. -->
+    <section class="panel intro">
+      <h1>Frontend and backend as separate services</h1>
+      <p>
+        This page is served by Nginx. The task data below comes from a Python API running in a separate container.
+      </p>
+
+      <!-- The JavaScript attaches a click handler to this id and reloads API data. -->
+      <button id="refresh" type="button">Refresh API Data</button>
+    </section>
+
+    <!-- The API health response is printed as formatted JSON by app.js. -->
+    <section class="panel">
+      <h2>API Health</h2>
+      <pre id="health">Loading...</pre>
+    </section>
+
+    <!-- The task list is populated dynamically from /api/tasks. -->
+    <section class="panel">
+      <h2>Tasks</h2>
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+
+  <!-- Load JavaScript at the end so the DOM elements above exist first. -->
+  <script src="app.js"></script>
+</body>
+
+</html>
